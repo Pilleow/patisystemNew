@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# instrukcja dla hostingu ma się dobrze otwierać w Notatniku Windows
+zrodla/dla-hostingu/PRZECZYTAJ-NAJPIERW.txt text eol=crlf
+*.webp binary
+*.woff2 binary

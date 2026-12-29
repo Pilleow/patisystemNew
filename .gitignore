@@ -1,0 +1,18 @@
+# wynik budowania (npm run build)
+/WGRAJ-NA-SERWER/
+/patisystem-nowa-strona.zip
+
+# oryginały zdjęć: część ma w metadanych GPS miejsc montażu, nie publikować
+/zrodla/oryginaly/
+
+# system i edytory
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+node_modules/
+
+# ustawienia lokalne i sekrety
+.env*
+.claude/settings.local.json

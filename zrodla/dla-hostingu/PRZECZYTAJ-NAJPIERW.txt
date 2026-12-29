@@ -1,0 +1,78 @@
+﻿NOWA STRONA PATISYSTEM.PL - INSTRUKCJA WGRANIA
+==============================================
+
+W SKRÓCIE
+To jest gotowa nowa strona, która ZASTĘPUJE obecną stronę patisystem.pl.
+Trzeba usunąć pliki starej strony i wgrać w ich miejsce zawartość
+folderu WGRAJ-NA-SERWER.
+
+To zwykłe pliki HTML, CSS, JS i zdjęcia. Nie trzeba nic instalować,
+kompilować ani konfigurować. Strona nie używa bazy danych, PHP ani Node.
+
+
+KROK PO KROKU
+-------------
+
+1. Zrób kopię obecnych plików strony (na wypadek powrotu).
+
+2. Wejdź do katalogu głównego domeny patisystem.pl. Zwykle nazywa się
+   public_html. To ten, w którym leżą teraz index.html i folder "static".
+
+3. Usuń pliki starej strony:
+     index.html
+     static            (cały folder)
+     manifest.json
+     asset-manifest.json
+     logo192.png
+     logo512.png
+     favicon.ico
+     robots.txt
+   Jeśli któregoś nie ma, pomiń go. Innych plików i folderów
+   (np. .htaccess, .well-known, cgi-bin) NIE usuwaj.
+
+4. Wgraj do tego katalogu ZAWARTOŚĆ folderu WGRAJ-NA-SERWER.
+   Ważne: same pliki i foldery ze środka, nie cały folder.
+     DOBRZE:  public_html/index.html
+     ŹLE:     public_html/WGRAJ-NA-SERWER/index.html
+
+5. Gotowe. Sprawdź stronę według listy poniżej.
+
+
+JAK SPRAWDZIĆ, ŻE DZIAŁA
+------------------------
+Najlepiej w oknie prywatnym, bo przeglądarka może pamiętać starą wersję.
+
+  https://patisystem.pl/              biały samochód firmowy na niebieskim tle
+  https://patisystem.pl/klimatyzacja/ podstrona "Klimatyzacja do domu..."
+  https://patisystem.pl/realizacje/   zdjęcia i lista realizacji
+  https://patisystem.pl/kontakt/      dane kontaktowe
+  https://patisystem.pl/polityka-prywatnosci/  polityka prywatności
+  https://www.patisystem.pl/          ta sama strona główna
+
+Jeśli widać stronę bez kolorów i zdjęć, nie wgrał się folder "assets".
+Jeśli jest pamięć podręczna na serwerze lub CDN, trzeba ją wyczyścić.
+
+
+CZEGO NIE RUSZAĆ
+----------------
+Domena, DNS, certyfikat SSL, przekierowanie na https i skrzynki pocztowe
+(info@patisystem.pl) zostają bez zmian. Zmieniają się tylko pliki strony.
+
+Kodu Google Ads / Analytics nie wklejaj do plików HTML. Identyfikatory
+wpisuje się w pliku assets/zgoda.js, żeby działała zgoda na ciasteczka.
+
+Kolor góry strony i podświetlona usługa zmieniają się same z porą roku,
+według daty w przeglądarce. Na serwerze nic nie trzeba ustawiać.
+
+
+OPCJONALNIE
+-----------
+W folderze OPCJONALNIE jest plik htaccess.txt: własna strona błędu 404
+i dłuższa pamięć podręczna. Jego treść można dopisać na koniec pliku
+.htaccess na serwerze. Bez tego strona też działa. Gdyby po dopisaniu
+pojawił się błąd 500, wystarczy te linijki usunąć.
+
+
+POWRÓT DO STAREJ STRONY
+-----------------------
+Usuń wgrane pliki i przywróć kopię z punktu 1.

@@ -1,0 +1,41 @@
+# Buduje stronę i publikuje podgląd na GitHub Pages po każdej zmianie na gałęzi main
+name: Podgląd na GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publikacja:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm run build
+      - name: Dopasowanie do podglądu
+        run: |
+          # strona 404 używa adresów od katalogu głównego, a podgląd leży w podfolderze
+          sed -i -E 's#(href|src)="/#\1="/${{ github.event.repository.name }}/#g' WGRAJ-NA-SERWER/404.html
+          # podgląd nie ma konkurować w Google z patisystem.pl
+          find WGRAJ-NA-SERWER -name '*.html' -exec sed -i 's#<meta charset="utf-8">#&<meta name="robots" content="noindex">#' {} +
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: WGRAJ-NA-SERWER
+      - id: deploy
+        uses: actions/deploy-pages@v5

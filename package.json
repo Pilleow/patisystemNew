@@ -1,0 +1,14 @@
+{
+  "name": "patisystem",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Strona patisystem.pl: statyczny HTML, CSS i JavaScript bez bibliotek",
+  "author": "Igor Zamojski (https://github.com/Pilleow)",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node zrodla/buduj.mjs",
+    "start": "python3 -m http.server 4178 --bind 127.0.0.1 --directory WGRAJ-NA-SERWER"
+  }
+}
