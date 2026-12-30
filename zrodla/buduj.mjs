@@ -23,19 +23,19 @@ const pas = () => `<section class="pas" aria-label="Najważniejsze informacje"><
 
 const TEMATY = ['klimatyzacja', 'pompa ciepła', 'wentylacja / rekuperacja', 'serwis urządzenia', 'instalacja w lokalu', 'ozonowanie'];
 const radia = (n, l, w) => `<div class="opcje">${l.map(x => `<label><input type="radio" name="${n}" value="${x}"${x === w ? ' checked' : ''}><span>${x[0].toUpperCase() + x.slice(1)}</span></label>`).join('')}</div>`;
-const zapytaj = (temat = '', h = 'Zadzwoń po darmową wycenę') => `<section class="zapytaj sekcja" id="zapytaj"><div class="w">
-<div class="wstep"><h2>${h}</h2><p>Rozmowa to najszybsza droga: powiesz, o jaki budynek chodzi, a my od razu doradzimy, co dalej.</p>
+const zapytaj = (temat = '', h = 'Zadzwoń po bezpłatną wycenę') => `<section class="zapytaj sekcja" id="zapytaj"><div class="w">
+<div class="wstep"><h2>${h}</h2><p>Rozmowa to najszybsza droga: powiesz, o jaki budynek chodzi, a my doradzimy, co dalej.</p>
 <a class="numer" href="tel:+48600270771">600 270 771</a><br>${tel('Zadzwoń teraz')}<p class="mniej">E-mail: <a href="mailto:info@patisystem.pl">info@patisystem.pl</a></p></div>
 <div class="karta"><p class="bez-js">Napisz do nas na <a href="mailto:info@patisystem.pl">info@patisystem.pl</a> albo wyślij SMS na numer <a href="sms:+48600270771">600 270 771</a>.</p>
 <form id="zapytanie"><h3>Nie możesz teraz rozmawiać?</h3><fieldset><legend>Czego dotyczy sprawa?</legend>${radia('temat', TEMATY, temat)}</fieldset>
 <fieldset><legend>Jakie to miejsce?</legend>${radia('miejsce', ['dom', 'mieszkanie', 'biuro lub firma', 'lokal handlowy'], temat === 'instalacja w lokalu' ? 'lokal handlowy' : '')}</fieldset>
-<div class="pole"><label class="et" for="miejscowosc">Miejscowość</label><input id="miejscowosc" name="miejscowosc" autocomplete="address-level2" placeholder="np. Nowy Targ"></div>
+<div class="pole"><label class="et" for="miejscowosc">Miejscowość</label><input id="miejscowosc" name="miejscowosc" autocomplete="address-level2" placeholder="np. Kraków"></div>
 <div class="pole"><label class="et" for="opis">Coś jeszcze? (nieobowiązkowo)</label><textarea id="opis" name="opis" placeholder="np. salon 30 m² i dwie sypialnie na poddaszu"></textarea></div>
 <div class="akcje"><a class="btn btn-linia tylko-tel" id="sms" href="sms:+48600270771">Wyślij SMS-em</a><a class="btn btn-linia btn-mail" id="mail" href="mailto:info@patisystem.pl">Wyślij e-mailem</a><button class="btn btn-linia" type="button" id="kopiuj">Kopiuj treść</button></div>
 <p class="uwaga" id="uwaga" role="status"></p></form></div>
 </div></section>`;
 const pytania = l => `<section class="sekcja"><div class="w pytania"><h2>Częste pytania</h2><div>${l.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>`;
-const marki = (l = ['panasonic', 'toshiba', 'haier', 'gree', 'aux-logo', 'neoheat']) => `<div class="marki${l.length === 8 ? ' osiem' : ''}">${l.map(m => { const [w, h] = W.logo[m], n = { panasonic: 'Panasonic', toshiba: 'Toshiba', haier: 'Haier', gree: 'Gree', 'aux-logo': 'AUX', neoheat: 'Neoheat', lennox: 'Lennox', carrier: 'Carrier' }[m]; return `@@LOGO:${m}:${w}:${h}:${n}@@`; }).join('')}</div>`;
+const marki = (l = ['panasonic', 'toshiba', 'haier', 'gree', 'aux-logo', 'neoheat']) => `<div class="marki${l.length === 9 ? ' dziewiec' : ''}">${l.map(m => { const [w, h] = W.logo[m], n = { panasonic: 'Panasonic', toshiba: 'Toshiba', haier: 'Haier', gree: 'Gree', 'aux-logo': 'AUX', neoheat: 'Neoheat', lennox: 'Lennox', carrier: 'Carrier', daikin: 'Daikin' }[m]; return `@@LOGO:${m}:${w}:${h}:${n}@@`; }).join('')}</div>`;
 const galeria = l => `<div class="galeria${l.length === 3 ? ' trzy' : ''}">${l.map(([n, a, p]) => `<figure>@@IMG:${n}|${a}|(min-width:48rem) 30vw, 50vw@@${p ? `<figcaption>${p}</figcaption>` : ''}</figure>`).join('')}</div>`;
 
 // twarde spacje po jednoliterowych słowach i w liczbach
@@ -80,7 +80,7 @@ ${s.tresc(pom)}
 <div>${logo(R)}<p>FHU PATI Jacek Zamojski<br>os. Szuflów 15a, 34-400 Nowy Targ<br>NIP 7351050429</p><p><a href="tel:+48600270771">600 270 771</a><br><a href="mailto:info@patisystem.pl">info@patisystem.pl</a></p></div>
 <ul>${NAV.slice(0, 5).map(([a, n]) => `<li><a href="${R}${a}/">${n}</a></li>`).join('')}</ul>
 <div><ul>${NAV.slice(5).map(([a, n]) => `<li><a href="${R}${a}/">${n}</a></li>`).join('')}</ul></div>
-<div class="drobne"><span>© ${new Date().getFullYear()} FHU PATI Jacek Zamojski <a href="${R}polityka-prywatnosci/">Polityka prywatności</a><button type="button" id="zgoda-ustawienia" hidden>Ustawienia ciasteczek</button></span><a class="autor" href="https://github.com/Pilleow" target="_blank" rel="noopener">Wykonanie: Igor Zamojski <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+<div class="drobne"><span>© ${new Date().getFullYear()} FHU PATI Jacek Zamojski <a href="${R}polityka-prywatnosci/">Polityka prywatności</a><button type="button" id="zgoda-ustawienia" hidden>Ustawienia ciasteczek</button></span></div>
 </div></footer>
 <div class="dol">${tel('Zadzwoń')}<a class="btn btn-linia" href="${['404', 'polityka-prywatnosci'].includes(s.adres) ? R : ''}#zapytaj">Napisz</a></div>
 <section class="zgoda" id="zgoda" aria-labelledby="zgoda-tytul" hidden><h2 id="zgoda-tytul">Pomożesz nam?</h2><p>Zgódź się na ciasteczka Google, a dowiemy się, która reklama Cię do nas przyprowadziła. Dzięki temu łatwiej trafimy do kolejnych osób, które szukają dobrej ekipy. <a href="${R}polityka-prywatnosci/">Polityka prywatności</a></p><div><button class="btn" type="button" id="zgoda-nie">Odrzuć</button><button class="btn" type="button" id="zgoda-tak">Zgadzam się</button></div></section>

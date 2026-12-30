@@ -138,9 +138,10 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 /* marki */
 .marki{display:flex;flex-wrap:wrap;align-items:center;gap:1.75rem clamp(2rem,4.5vw,4rem);margin-top:1.75rem}
 .marki img{width:auto;height:auto;max-width:8rem;max-height:2.1rem}
-.marki.osiem{display:grid;grid-template-columns:repeat(8,auto);justify-content:space-between;gap:1.75rem 1.25rem}
-@media(max-width:75rem){.marki.osiem{grid-template-columns:repeat(4,auto)}}
-@media(max-width:47.99rem){.marki.osiem{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.galeria img[src*="samochody-firmowe"]{object-position:100% 50%}
+.marki.dziewiec{display:grid;grid-template-columns:repeat(9,auto);justify-content:space-between;gap:1.75rem 1.25rem}
+.marki.dziewiec img{max-width:min(7rem,100%)}
+@media(max-width:75rem){.marki.dziewiec{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .marki+p{margin-top:1.75rem}
 
 /* zapytanie */
@@ -228,7 +229,6 @@ html:not(.js) .karta form{display:none}html.js .bez-js{display:none}
 .zgoda .btn{min-height:2.9rem;padding:.4rem .6rem;font-size:1.02rem;background:var(--pas);color:#fff}.zgoda .btn:hover{background:var(--pas-jasny)}
 .drobne{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}
 .drobne span a{margin-left:.75rem}
-.autor{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none}.autor:hover{text-decoration:underline}.autor svg{width:1.1em;height:1.1em}
 .dokument{max-width:46rem}
 .dokument h2{font-size:1.6rem;margin:2.5rem 0 .75rem}.dokument h2:first-child{margin-top:0}
 .dokument p+p,.dokument ul+p{margin-top:.9rem}
