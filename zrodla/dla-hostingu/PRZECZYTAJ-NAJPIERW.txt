@@ -42,7 +42,7 @@ JAK SPRAWDZIĆ, ŻE DZIAŁA
 ------------------------
 Najlepiej w oknie prywatnym, bo przeglądarka może pamiętać starą wersję.
 
-  https://patisystem.pl/              biały samochód firmowy na niebieskim tle
+  https://patisystem.pl/              samochód firmowy na błękitnym tle
   https://patisystem.pl/klimatyzacja/ podstrona "Klimatyzacja do domu..."
   https://patisystem.pl/realizacje/   zdjęcia i lista realizacji
   https://patisystem.pl/kontakt/      dane kontaktowe
@@ -61,7 +61,7 @@ Domena, DNS, certyfikat SSL, przekierowanie na https i skrzynki pocztowe
 Kodu Google Ads / Analytics nie wklejaj do plików HTML. Identyfikatory
 wpisuje się w pliku assets/zgoda.js, żeby działała zgoda na ciasteczka.
 
-Kolor góry strony i podświetlona usługa zmieniają się same z porą roku,
+Podświetlona usługa na stronie głównej zmienia się sama z porą roku,
 według daty w przeglądarce. Na serwerze nic nie trzeba ustawiać.
 
 

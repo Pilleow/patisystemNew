@@ -1,5 +1,5 @@
 /* patisystem.pl – motywy sezonowe (zima, wiosna, lato, upały, jesień).
-   Motyw zmienia kolor tła na górze strony i usługę, która jest podświetlana.
+   Motyw zmienia usługę, która jest podświetlana, i zdanie pod przyciskami na stronie głównej.
    Motyw wybiera się sam według dzisiejszej daty. Podgląd innego: dopisz do adresu ?motyw=zima (wiosna, lato, upaly, jesien, brak).
 
    Daty wynikają z 30 lat pomiarów (1996–2025, średnia: Nowy Targ, Kraków, Warszawa, Wrocław, Gdańsk):
@@ -23,7 +23,7 @@
   }
   var par = /[?&]motyw=([a-z]+)/.exec(location.search), motyw = par ? par[1] : zDaty(new Date());
   if (NAZWY.indexOf(motyw) < 0) motyw = '';
-  if (motyw) html.setAttribute('data-motyw', motyw); // od razu, żeby kolory nie przeskakiwały przy wczytywaniu
+  if (motyw) html.setAttribute('data-motyw', motyw); // od razu, żeby zdanie sezonu nie doskakiwało przy wczytywaniu
 
   // Usługa sezonu zapala się dopiero, gdy ktoś zacznie przewijać: OPOZNIENIE ms później i tylko, gdy karta jest na ekranie.
   var OPOZNIENIE = 1500;

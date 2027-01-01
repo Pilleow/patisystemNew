@@ -31,6 +31,8 @@ npm start
 | `zrodla/buduj.mjs` | szablon strony i budowanie paczki |
 | `zrodla/statyczne/assets/style.css` | wygląd |
 | `zrodla/statyczne/assets/strona.js` | menu, formularz, zdarzenia kliknięć |
+| `zrodla/statyczne/assets/dostep.js` | panel „Ułatwienia dostępu” i zapamiętywanie ustawień |
+| `zrodla/statyczne/assets/ruch.js` | animacje przy przewijaniu (działają tylko z klasą `ruch` na `<html>`) |
 | `zrodla/statyczne/assets/motywy.js` | motywy sezonowe i ich daty |
 | `zrodla/statyczne/assets/zgoda.js` | zgoda na ciasteczka i identyfikatory Google |
 | `zrodla/wymiary.json` | wymiary zdjęć (uzupełnić po dodaniu nowego) |
@@ -40,7 +42,7 @@ Oryginały zdjęć (`zrodla/oryginaly/`) są tylko lokalnie. Część z nich zaw
 
 ## Motywy sezonowe
 
-Motyw zmienia kolor tła na górze strony i podświetlaną usługę. Wybiera się według daty w przeglądarce. Daty wynikają z danych pogodowych z lat 1996–2025 ([Open-Meteo](https://open-meteo.com/)) dla pięciu miast w Polsce.
+Motyw zmienia podświetlaną usługę i zdanie pod przyciskami na stronie głównej. Kolory strony są takie jak w reklamach: pomarańcz (`#f9a43a`), błękit (`#bfe0f3`), granat (`#262c38`) i biel. Góra każdej strony jest błękitna. Wybiera się według daty w przeglądarce. Daty wynikają z danych pogodowych z lat 1996–2025 ([Open-Meteo](https://open-meteo.com/)) dla pięciu miast w Polsce.
 
 | Motyw | Od | Podświetlona usługa |
 |---|---|---|
